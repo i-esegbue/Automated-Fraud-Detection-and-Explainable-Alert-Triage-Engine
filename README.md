@@ -1,6 +1,6 @@
-# Credit Card Fraud Detection
+# Automated Fraud Detection & Explainable Alert Triage Engine
 
-This project is a hybrid fraud detection system with real-time model interpretability. It provides a Streamlit interface for entering transaction details, predicting whether a transaction is fraudulent, and viewing feature-level SHAP contributions in real time.
+This project is a hybrid Credit Card fraud detection system with real-time model interpretability. It provides a Streamlit interface for entering transaction details, predicting whether a transaction is fraudulent, and viewing feature-level SHAP contributionsof each feature in real time.
 
 ## Features
 
