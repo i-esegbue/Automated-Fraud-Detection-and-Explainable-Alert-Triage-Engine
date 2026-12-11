@@ -1,6 +1,11 @@
 # Automated Fraud Detection & Explainable Alert Triage Engine
 
-This project is a hybrid Credit Card fraud detection system with real-time model interpretability. It provides a Streamlit interface for entering transaction details, predicting whether a transaction is fraudulent, and viewing feature-level SHAP contributionsof each feature in real time.
+This project is a hybrid credit card fraud detection system with real-time model interpretability. It provides a Streamlit interface for entering transaction details, predicting whether a transaction is fraudulent, and viewing feature-level SHAP contributions for each feature in real time.
+
+<p align="center">
+  <img src="images/Hybrid%20Model%20Pipeline.png" alt="Hybrid fraud detection model pipeline" width="90%">
+</p>
+<p align="center"><em>Figure 1: Hybrid model pipeline with preprocessing, SMOTE, and stacked classifiers.</em></p>
 
 ## Features
 
@@ -41,6 +46,11 @@ This project is a hybrid Credit Card fraud detection system with real-time model
 
 The application loads `models/Hybrid_Stack_on_SMOTE.pkl`. The model pipeline performs feature engineering and preprocessing before passing the data to a stacking classifier.
 
+<p align="center">
+  <img src="images/confusion%20matrix%20of%20the%20proposed%20hybrid%20model.png" alt="Confusion matrix for the proposed hybrid model" width="55%">
+</p>
+<p align="center"><em>Figure 2: Confusion matrix showing hybrid model classification performance.</em></p>
+
 The base models in the ensemble are:
 
 - Random Forest
@@ -50,6 +60,13 @@ The base models in the ensemble are:
 - MLP neural network
 
 The interface applies SMOTE-trained handling and reports both the prediction and fraud probability. The MLP uses two hidden layers with dropout and is wrapped for consistent probability output.
+
+The chart below summarizes the average contribution of the model's features to a single fraud prediction.
+
+<p align="center">
+  <img src="images/Shap%20features%20contribution.png" alt="SHAP feature contributions" width="85%">
+</p>
+<p align="center"><em>Figure 3: Relative feature contributions used to explain model predictions.</em></p>
 
 ## Requirements
 
@@ -161,21 +178,13 @@ Select **Predict** to view:
 - Fraud probability
 - Feature-level SHAP contributions
 
-SHAP values indicate the direction and relative contribution of the model's features for the submitted transaction. They explain the model output and should not be interpreted as evidence of fraud with certainty.
+<p align="center">
+  <img src="images/Fraudulent%20Transaction%20Using%20Shapley%20Values%20for%20Interpretability.png" alt="Streamlit interface showing a fraudulent transaction and SHAP-based explanation" width="85%">
+</p>
+<p align="center"><em>Figure 4: Example fraud prediction with real-time SHAP-based interpretability.</em></p>
 
-## Project structure
+SHAP values indicate the direction and relative contribution of the model's features for the every submitted transaction. They explain the model's thought process via the output.
 
-```text
-ccfraud_App/
-├── app.py
-├── Dockerfile
-├── requirements.txt
-├── models/
-│   └── Hybrid_Stack_on_SMOTE.pkl
-└── src/
-    ├── feature_engineering_utils.py
-    ├── mlp_model.py
-    └── model_insights.py
-```
+
 
 
